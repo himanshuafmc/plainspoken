@@ -117,6 +117,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
+      - name: Android NDK
+        # Newer runner images don't include the NDK the app pins, and a download that arrives broken would fail the
+        # build: install it here, checked and retried.
+        run: |
+          ndk=$(sed -n 's/^ *ndkVersion = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || { echo "::notice::No sdkmanager on this image; Gradle installs the NDK"; exit 0; }
+          for attempt in 1 2 3; do
+            [ -f "$ANDROID_HOME/ndk/$ndk/source.properties" ] && { echo "NDK $ndk is installed"; exit 0; }
+            rm -rf "$ANDROID_HOME/ndk/$ndk"
+            yes | "$sdkmanager" --install "ndk;$ndk" > /dev/null || echo "::warning::NDK $ndk install attempt $attempt failed"
+          done
+          [ -f "$ANDROID_HOME/ndk/$ndk/source.properties" ] || { echo "::error::Couldn't install NDK $ndk"; exit 1; }
       - name: Core tests
         run: ./gradlew -p core test --console=plain
       - name: Signing key
