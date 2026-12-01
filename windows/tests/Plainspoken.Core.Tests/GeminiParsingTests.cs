@@ -62,7 +62,7 @@ public class RequestSnapshotTests
 
 public class ResponseParserTests
 {
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 
     [Fact]
     public void Reads_the_verified_interactions_shape()

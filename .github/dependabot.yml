@@ -23,6 +23,10 @@ updates:
     groups:
       nuget-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # NAudio stays on the 2.x line (docs/DECISIONS.md): 3.x replaces the capture API the app uses.
+      - dependency-name: "NAudio*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gradle
     directory: /android

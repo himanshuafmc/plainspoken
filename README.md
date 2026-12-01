@@ -42,7 +42,7 @@ It's a free alternative to paid dictation apps, built for everyday typing rather
 |---|---|---|
 | File | `Plainspoken-win-x64-<version>.zip` | `Plainspoken-android-<version>.apk`, or `Plainspoken-android-<version>-floating-mic.apk` for the floating-mic edition |
 | Needs | Windows 10 or 11, 64-bit | Android 8.0 or newer |
-| Install | Unzip it and run `Plainspoken.exe` — no installer | Open the file on your phone and allow the install. The floating-mic edition needs one extra step — [how](#floating-mic-android) |
+| Install | Unzip it and run `Plainspoken.exe` — no installer. Keep the `runtimes` folder next to it (the offline engine). To update, quit Plainspoken from the tray and unzip the new version over the old folder | Open the file on your phone and allow the install. The floating-mic edition needs one extra step — [how](#floating-mic-android) |
 
 Not on the Play Store yet — the APK on the Releases page is the official Android download.
 

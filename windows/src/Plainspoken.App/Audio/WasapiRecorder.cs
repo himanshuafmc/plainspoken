@@ -232,19 +232,40 @@ internal sealed class WasapiRecorder : IAudioRecorder, IDisposable
             _log.Warn($"StopRecording: {ex.GetType().Name}");
         }
 
-        if (stopped is not null && await Task.WhenAny(stopped.Task, Task.Delay(StopTimeout)).ConfigureAwait(true) != stopped.Task)
+        if (stopped is not null && !await FinishesWithinAsync(stopped.Task, StopTimeout).ConfigureAwait(true))
         {
             _log.Warn("microphone did not confirm stop in time; releasing anyway");
         }
 
         // Dispose joins NAudio's capture thread; do it off the UI thread and don't wait forever.
         var release = Task.Run(ReleaseDevice);
-        if (await Task.WhenAny(release, Task.Delay(StopTimeout)).ConfigureAwait(true) != release)
+        if (!await FinishesWithinAsync(release, StopTimeout).ConfigureAwait(true))
         {
             _log.Warn("microphone release is taking long; continuing");
         }
 
         _log.Info("microphone released");
+    }
+
+    /// <summary>
+    /// Waits up to <paramref name="timeout"/> for the task; true if it ended in time, however it ended (its own code
+    /// reports its errors). Unlike Task.WhenAny with Task.Delay, no timer is left running.
+    /// </summary>
+    private static async Task<bool> FinishesWithinAsync(Task task, TimeSpan timeout)
+    {
+        try
+        {
+            await task.WaitAsync(timeout).ConfigureAwait(false);
+            return true;
+        }
+        catch (TimeoutException)
+        {
+            return false;
+        }
+        catch (Exception)
+        {
+            return true;
+        }
     }
 
     private void ReleaseDevice()

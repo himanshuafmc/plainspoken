@@ -12,4 +12,10 @@ Plainspoken - free, open-source voice typing for Windows
 Plainspoken lives in the system tray (bottom-right, near the clock; click ^ if you don't see it).
 Right-click the tray icon for Settings, recent transcripts and Retry.
 
+Keep the "runtimes" folder next to Plainspoken.exe: it holds the offline speech engine.
+
+To update: right-click the tray icon -> Quit, then unzip the new version over this folder
+(Plainspoken.exe and the runtimes folder). Your settings, keys and history are kept: they live
+in your Windows profile, not in this folder. The tray menu's "About Plainspoken" shows the version.
+
 Licence: GNU GPL v3.0 (see LICENSE.txt). Third-party notices: THIRD-PARTY-NOTICES.md.
