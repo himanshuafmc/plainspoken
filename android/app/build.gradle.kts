@@ -37,6 +37,9 @@ android {
         }
     }
 
+    // The NDK for the offline engine, pinned so CI can install exactly this one ahead of the build (build.yml).
+    ndkVersion = "28.2.13676358"
+
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
