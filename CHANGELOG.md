@@ -2,6 +2,14 @@
 
 All notable changes to Plainspoken. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-12-01
+
+A maintenance release: no new features.
+
+- **Windows:** builds again with the newest .NET 10 SDK, whose stricter checks flagged two microphone timeouts and a test; the microphone now stops without leaving a timer running. The read-me in the zip explains how to update (quit from the tray, unzip over the old folder, keep the `runtimes` folder next to `Plainspoken.exe`).
+- **Android:** library updates — Kotlin 2.4.21, OkHttp 5.5.1, kotlinx.serialization 1.12.0, Gradle 9.8.2.
+- Automatic dependency updates no longer propose NAudio 3; the Windows app stays on NAudio 2.
+
 ## [0.6.0] - 2026-10-22
 
 Plainspoken now keeps working **without internet**: when no speech service can help, it transcribes on your phone or PC.
@@ -127,6 +135,7 @@ The first public release. 🎉
 - Windows may show "Windows protected your PC" the first time: click More info → Run anyway. The app isn't code-signed yet.
 - Windows 10/11, 64-bit. No installer; unzip and run.
 
+[0.6.1]: https://github.com/himanshuafmc/plainspoken/releases/tag/v0.6.1
 [0.6.0]: https://github.com/himanshuafmc/plainspoken/releases/tag/v0.6.0
 [0.5.0]: https://github.com/himanshuafmc/plainspoken/releases/tag/v0.5.0
 [0.4.0]: https://github.com/himanshuafmc/plainspoken/releases/tag/v0.4.0
