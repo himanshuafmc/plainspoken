@@ -21,8 +21,8 @@
     <!-- Microphone capture (WASAPI). Pinned to the mature 2.x line; see docs/DECISIONS.md. -->
     <PackageReference Include="NAudio.Wasapi" Version="2.4.0" />
     <!-- Offline fallback: whisper.cpp through Whisper.net (both MIT); the CPU runtime has the native libraries. -->
-    <PackageReference Include="Whisper.net" Version="1.9.1" />
-    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <PackageReference Include="Whisper.net" Version="1.9.6" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.6" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Plainspoken.Core\Plainspoken.Core.csproj" />
